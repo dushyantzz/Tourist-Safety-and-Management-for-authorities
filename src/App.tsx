@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import { Header } from './components/Header';
-import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { TouristIDs } from './components/TouristIDs';
 import { Heatmap } from './components/Heatmap';
 import { Alerts } from './components/Alerts';
 import { EFIR } from './components/EFIR';
-import { Settings } from './components/Settings';
-import { Analytics } from './components/Analytics';
 import { Geofences } from './components/Geofences';
 import { IncidentManagement } from './components/IncidentManagement';
-import { CaseManagement } from './components/CaseManagement';
 import type { TouristData } from './components/AuthPage';
 import { UserProfile } from './components/UserProfile';
 
@@ -26,13 +22,10 @@ export type ActiveSection =
   | 'analytics'
   | 'geofences'
   | 'incidents'
-  | 'cases'
-  | 'settings'
   | 'profile';
 
 function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [currentTourist, setCurrentTourist] = useState<TouristData | null>(null);
 
   const handleLogout = () => {
@@ -53,15 +46,11 @@ function App() {
       case 'efir':
         return <EFIR />;
       case 'analytics':
-        return <Analytics />;
+        return <Dashboard />;
       case 'geofences':
         return <Geofences />;
       case 'incidents':
         return <IncidentManagement />;
-      case 'cases':
-        return <CaseManagement />;
-      case 'settings':
-        return <Settings />;
       case 'profile':
         return currentTourist ? (
           <UserProfile 
@@ -106,47 +95,26 @@ function App() {
         <Header
           activeSection={activeSection}
           setActiveSection={setActiveSection}
-          toggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           onLogout={handleLogout}
           touristName={currentTourist?.name}
         />
       </motion.div>
 
-      <div className="flex relative z-10">
-        {/* Sidebar with Slide-in */}
-        <motion.div
-          initial={{ x: -200 }}
-          animate={{ x: sidebarOpen ? 0 : -250 }}
-          transition={{ duration: 0.5, type: "spring", stiffness: 300, damping: 30 }}
-          className="relative z-20"
-        >
-          <Sidebar
-            isOpen={sidebarOpen}
-            activeSection={activeSection}
-            setActiveSection={setActiveSection}
-          />
-        </motion.div>
-
-        {/* Main Content with Page Transition */}
-        <main
-          className={`flex-1 p-6 lg:p-8 transition-all duration-500 ${
-            sidebarOpen ? 'ml-0' : ''
-          } relative z-10`}
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSection}
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.98 }}
-              transition={{ duration: 0.4, type: "spring", stiffness: 300, damping: 30 }}
-              className="crypto-card p-6 lg:p-8 "
-            >
-              {renderContent()}
-            </motion.div>
-          </AnimatePresence>
-        </main>
-      </div>
+      {/* Main Content with Page Transition */}
+      <main className="relative z-10 p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSection}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.98 }}
+            transition={{ duration: 0.4, type: "spring", stiffness: 300, damping: 30 }}
+            className="crypto-card p-6 lg:p-8"
+          >
+            {renderContent()}
+          </motion.div>
+        </AnimatePresence>
+      </main>
     </div>
   );
 }

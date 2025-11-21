@@ -1,21 +1,22 @@
 import React from 'react';
-import { Map, TrendingUp, AlertTriangle, FileText, Bell, Activity, Wifi, Database, User } from 'lucide-react';
-import { ActiveSection } from '../App';
+import { Bell, Activity, Wifi, Database, Shield, Radio, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface SidebarProps {
   isOpen: boolean;
-  activeSection: ActiveSection;
-  setActiveSection: (section: ActiveSection) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeSection, setActiveSection }) => {
-  const quickLinks = [
-    { id: 'profile', label: 'My Profile', icon: User },
-    { id: 'heatmap', label: 'Real-time Map', icon: Map },
-    { id: 'alerts', label: 'High-Risk Zones', icon: TrendingUp },
-    { id: 'alerts', label: 'Missing Persons', icon: AlertTriangle },
-    { id: 'efir', label: 'Recent E-FIRs', icon: FileText },
+export const Sidebar: React.FC<SidebarProps> = ({ isOpen }) => {
+  const statusSummary = [
+    { label: 'Active Alerts', value: '23', delta: '+3', tone: 'text-red-400 bg-red-500/15' },
+    { label: 'On-ground Teams', value: '18', delta: '+2', tone: 'text-crypto-accent bg-crypto-accent/10' },
+    { label: 'Tourists Safe', value: '2.8k', delta: '99%', tone: 'text-emerald-300 bg-emerald-500/10' },
+  ];
+
+  const readiness = [
+    { label: 'Rapid Response', status: 'Deployed', detail: '3 squads', icon: Shield },
+    { label: 'Command Center', status: 'Online', detail: 'All channels', icon: Radio },
+    { label: 'Emergency Lines', status: 'Active', detail: '12 agents', icon: Zap },
   ];
 
   return (
@@ -27,56 +28,63 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeSection, setActi
         isOpen ? 'w-64' : 'w-0 overflow-hidden'
       } lg:w-64 h-screen -lg`}
     >
-      <div className="p-6 h-full flex flex-col">
+      <div className="p-6 h-full flex flex-col space-y-6 overflow-y-auto">
         {/* Header */}
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="flex items-center justify-between mb-8"
+          className="flex items-center justify-between"
         >
-          <h2 className="text-lg font-semibold gradient-text">Quick Access</h2>
+          <div>
+            <h2 className="text-lg font-semibold gradient-text">Operations Panel</h2>
+            <p className="text-xs text-crypto-text-muted mt-1">Live control snapshot</p>
+          </div>
           <motion.div 
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            className="relative bg-red-500/20 border border-red-500/30 rounded-full w-8 h-8 flex items-center justify-center"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative bg-red-500/20 border border-red-500/30 rounded-full w-9 h-9 flex items-center justify-center"
           >
-            <Bell className="h-4 w-4 text-red-400" />
+            <Bell className="h-4 w-4 text-red-300" />
             <motion.span 
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="absolute -top-1 -right-1 bg-red-500 rounded-full w-2 h-2"
+              className="absolute -top-1 -right-1 bg-red-500 rounded-full w-2.5 h-2.5"
             />
           </motion.div>
         </motion.div>
-        
-        {/* Quick Links */}
-        <nav className="space-y-2 flex-1">
-          {quickLinks.map((link, index) => (
-            <motion.button
-              key={index}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 + index * 0.1 }}
+
+        {/* Summary Pillars */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="space-y-3"
+        >
+          {statusSummary.map((item) => (
+            <motion.div
+              key={item.label}
               whileHover={{ scale: 1.02, x: 4 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setActiveSection(link.id as ActiveSection)}
-              className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left hover:bg-crypto-card hover:border-crypto-accent/20 border border-transparent transition-all duration-200 group"
+              className="crypto-card p-4 flex items-center justify-between border border-crypto-border/40"
+              transition={{ duration: 0.2 }}
             >
-              <link.icon className="h-5 w-5 text-crypto-accent group-hover:text-crypto-accent group-hover:scale-110 transition-all duration-200" />
-              <span className="text-crypto-text-secondary group-hover:text-crypto-text-primary transition-colors duration-200">
-                {link.label}
+              <div>
+                <p className="text-xs text-crypto-text-muted">{item.label}</p>
+                <p className="text-lg font-semibold text-crypto-text-primary">{item.value}</p>
+              </div>
+              <span className={`text-xs font-medium px-2 py-1 rounded-full ${item.tone}`}>
+                {item.delta}
               </span>
-            </motion.button>
+            </motion.div>
           ))}
-        </nav>
+        </motion.div>
 
         {/* System Status */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="mt-8 crypto-card p-4"
+          className="crypto-card p-4"
         >
           <h3 className="text-sm font-semibold text-crypto-text-muted mb-4 tracking-wide">SYSTEM STATUS</h3>
           <div className="space-y-3">
@@ -121,6 +129,34 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeSection, setActi
                 <span className="text-yellow-400 text-sm font-medium">Syncing</span>
               </div>
             </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Readiness */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1 }}
+          className="crypto-card p-4"
+        >
+          <h3 className="text-sm font-semibold text-crypto-text-muted mb-4 tracking-wide">FIELD READINESS</h3>
+          <div className="space-y-3">
+            {readiness.map((item) => (
+              <motion.div
+                key={item.label}
+                whileHover={{ scale: 1.01, x: 4 }}
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-crypto-surface/50 transition-all duration-200"
+              >
+                <div className="flex items-center space-x-3">
+                  <item.icon className="h-4 w-4 text-crypto-accent" />
+                  <div>
+                    <p className="text-sm text-crypto-text-primary">{item.label}</p>
+                    <p className="text-xs text-crypto-text-muted">{item.detail}</p>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-crypto-accent">{item.status}</span>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>

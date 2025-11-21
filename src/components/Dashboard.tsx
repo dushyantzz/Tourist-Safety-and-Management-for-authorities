@@ -1,8 +1,11 @@
-import React from 'react';
-import { Users, AlertCircle, FileX, Phone, TrendingUp, MapPin, Clock, Shield, Activity, Zap, Target, Gauge, Wifi, Database, Brain } from 'lucide-react';
+import React, { useState } from 'react';
+import { Users, AlertCircle, TrendingUp, MapPin, Clock, Shield, Activity, Target, Gauge, Wifi, Database, Brain, Download, Calendar, BarChart3, AlertTriangle, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const Dashboard: React.FC = () => {
+  const [selectedPeriod, setSelectedPeriod] = useState('7d');
+  const [selectedReport, setSelectedReport] = useState('overview');
+
   const stats = [
     { label: 'Active Tourists', value: '2,847', change: '+12%', icon: Users, color: 'from-green-500 to-emerald-500', bgColor: 'bg-green-500/10' },
     { label: 'Active Alerts', value: '23', change: '-8%', icon: AlertCircle, color: 'from-green-500 to-emerald-500', bgColor: 'bg-green-500/10' },
@@ -10,11 +13,41 @@ export const Dashboard: React.FC = () => {
     { label: 'Safety Score', value: '94.8%', change: '+2.1%', icon: Shield, color: 'from-green-500 to-emerald-500', bgColor: 'bg-green-500/10' },
   ];
 
-  const liveAlerts = [
-    { time: '14:32', id: 'TID-2847', type: 'PANIC', severity: 'CRITICAL', location: 'Marina Beach', status: 'ACTIVE', priority: 1 },
-    { time: '14:28', id: 'TID-1923', type: 'GEOFENCE_VIOLATION', severity: 'HIGH', location: 'Restricted Zone A', status: 'DISPATCHED', priority: 2 },
-    { time: '14:25', id: 'TID-3456', type: 'ANOMALY', severity: 'MEDIUM', location: 'Mysore Palace', status: 'ACKNOWLEDGED', priority: 3 },
-    { time: '14:20', id: 'TID-7834', type: 'MISSING_PERSON', severity: 'HIGH', location: 'Last: Hampi Ruins', status: 'INVESTIGATING', priority: 1 },
+  const reportTypes = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'demographics', label: 'Demographics' },
+    { id: 'incidents', label: 'Incidents' },
+    { id: 'response', label: 'Response Times' },
+    { id: 'zones', label: 'Zone Analysis' },
+  ];
+
+  const analyticsMetrics = [
+    { label: 'Total Tourists', value: '12,847', change: '+15.2%', trend: 'up' },
+    { label: 'Incidents Resolved', value: '342', change: '+8.7%', trend: 'up' },
+    { label: 'Avg Response Time', value: '4.2m', change: '-12.3%', trend: 'down' },
+    { label: 'Safety Score', value: '94.8%', change: '+2.1%', trend: 'up' },
+  ];
+
+  const topZones = [
+    { name: 'Marina Beach', visitors: 2847, incidents: 23, riskScore: 8.5 },
+    { name: 'Gateway of India', visitors: 2156, incidents: 18, riskScore: 7.2 },
+    { name: 'Fort Kochi', visitors: 1923, incidents: 12, riskScore: 6.8 },
+    { name: 'Mysore Palace', visitors: 1654, incidents: 8, riskScore: 4.2 },
+    { name: 'India Gate', visitors: 1432, incidents: 6, riskScore: 3.8 },
+  ];
+
+  const incidentTrends = [
+    { type: 'Theft', count: 45, change: '-12%' },
+    { type: 'Missing Person', count: 23, change: '+8%' },
+    { type: 'Medical Emergency', count: 18, change: '-5%' },
+    { type: 'Assault', count: 12, change: '+15%' },
+    { type: 'Fraud', count: 8, change: '-20%' },
+  ];
+
+  const customReports = [
+    { icon: Users, title: 'Tourist Demographics', description: 'Age, nationality & travel patterns' },
+    { icon: Target, title: 'Response Metrics', description: 'Dispatch times & resolution rates' },
+    { icon: Calendar, title: 'Seasonal Analysis', description: 'Demand peaks & predictive insights' },
   ];
 
   const recentIncidents = [
@@ -23,16 +56,6 @@ export const Dashboard: React.FC = () => {
     { time: '12:20', id: 'TID-3456', location: 'Mysore Palace', type: 'Medical Emergency', status: 'Resolved' },
     { time: '11:15', id: 'TID-7834', location: 'Hampi Ruins', type: 'Theft Report', status: 'Active' },
   ];
-
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case 'CRITICAL': return 'text-red-400 bg-red-500/20 border-red-500/30';
-      case 'HIGH': return 'text-orange-400 bg-orange-500/20 border-orange-500/30';
-      case 'MEDIUM': return 'text-yellow-400 bg-yellow-500/20 border-yellow-500/30';
-      case 'LOW': return 'text-green-400 bg-green-500/20 border-green-500/30';
-      default: return 'text-gray-400 bg-gray-500/20 border-gray-500/30';
-    }
-  };
 
   return (
     <div className="space-y-8">
@@ -133,256 +156,230 @@ export const Dashboard: React.FC = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-        {/* Real-Time Map */}
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
-          className="xl:col-span-2 crypto-card overflow-hidden hover:border-crypto-accent/30  transition-all duration-300"
-        >
-          <div className="p-6 border-b border-crypto-border/30">
-            <div className="flex items-center justify-between mb-4">
+      <div className="space-y-8">
+          {/* Analytics Controls */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.2, duration: 0.6 }}
+            className="crypto-card p-6 space-y-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-semibold text-crypto-text-primary">Analytics & Reporting</h2>
+                <p className="text-sm text-crypto-text-secondary">Comprehensive insights and trend analysis</p>
+              </div>
               <div className="flex items-center space-x-3">
-                <motion.div 
-                  whileHover={{ scale: 1.1, rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg "
+                <select
+                  value={selectedPeriod}
+                  onChange={(e) => setSelectedPeriod(e.target.value)}
+                  className="crypto-input px-4 py-2 text-sm rounded-lg"
                 >
+                  <option value="24h">Last 24 Hours</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="90d">Last 90 Days</option>
+                </select>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="crypto-btn flex items-center space-x-2"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Export</span>
+                </motion.button>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 glass rounded-xl p-2">
+              {reportTypes.map((type) => (
+                <motion.button
+                  key={type.id}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedReport(type.id)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    selectedReport === type.id
+                      ? 'crypto-btn'
+                      : 'text-crypto-text-secondary hover:text-crypto-text-primary hover:bg-crypto-surface/40'
+                  }`}
+                >
+                  {type.label}
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Key Analytics Metrics */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {analyticsMetrics.map((metric, index) => (
+              <motion.div
+                key={metric.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.4 + index * 0.1, duration: 0.6 }}
+                className="crypto-card p-6"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-sm font-medium text-crypto-text-secondary">{metric.label}</h3>
+                  <div
+                    className={`flex items-center space-x-1 text-xs font-medium px-2 py-1 rounded-full ${
+                      metric.trend === 'up' ? 'text-green-400 bg-green-500/20' : 'text-red-400 bg-red-500/20'
+                    }`}
+                  >
+                    <TrendingUp className={`h-3 w-3 ${metric.trend === 'down' ? 'rotate-180' : ''}`} />
+                    <span>{metric.change}</span>
+                  </div>
+                </div>
+                <p className="text-3xl font-semibold text-crypto-text-primary">{metric.value}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Trend Analysis */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.8, duration: 0.6 }}
+              className="crypto-card p-6"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
+                  <BarChart3 className="h-5 w-5 text-white" />
+                </motion.div>
+                <h2 className="text-xl font-semibold text-crypto-text-primary">Trend Analysis</h2>
+              </div>
+              <div className="bg-crypto-surface/30 rounded-xl h-64 flex items-center justify-center border border-crypto-border/30">
+                <div className="text-center">
+                  <motion.div whileHover={{ scale: 1.08, rotate: 5 }}>
+                    <TrendingUp className="h-12 w-12 text-crypto-accent mx-auto mb-4" />
+                  </motion.div>
+                  <p className="text-crypto-text-primary font-medium">Tourist flow • Incident patterns • Response metrics</p>
+                  <p className="text-sm text-crypto-text-secondary mt-2">{selectedPeriod.toUpperCase()} overview • {selectedReport.replace('-', ' ')}</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Top Risk Zones */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2, duration: 0.6 }}
+              className="crypto-card p-6"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
                   <MapPin className="h-5 w-5 text-white" />
                 </motion.div>
-                <div>
-                  <h2 className="text-xl font-semibold text-crypto-text-primary">Live Tourist Tracking</h2>
-                  <p className="text-sm text-crypto-text-secondary">Real-time location monitoring with risk analysis</p>
-                </div>
+                <h2 className="text-xl font-semibold text-crypto-text-primary">Top Risk Zones</h2>
               </div>
-            </div>
-            
-            <div className="flex flex-wrap items-center gap-3">
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 1.8, type: "spring", stiffness: 500 }}
-                className="flex items-center space-x-2 crypto-card px-3 py-1 border border-crypto-accent/20"
-              >
-                <motion.div 
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="w-2 h-2 bg-crypto-accent rounded-full"
-                />
-                <span className="text-xs text-crypto-text-secondary">2,847 Active</span>
-              </motion.div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-crypto-accent rounded-full"></div>
-                  <span className="text-xs text-crypto-text-muted">Low Risk</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                  <span className="text-xs text-crypto-text-muted">Medium Risk</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
-                  <span className="text-xs text-crypto-text-muted">High Risk</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="bg-crypto-bg/80 h-80 flex items-center justify-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-crypto-accent/5 via-crypto-bg to-emerald-500/5"></div>
-            <div className="relative z-10 text-center">
-              <motion.div
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              >
-                <MapPin className="h-12 w-12 text-crypto-accent mx-auto mb-4" />
-              </motion.div>
-              <p className="text-crypto-text-primary font-medium">Interactive Heat Map</p>
-              <p className="text-sm text-crypto-text-muted mt-2">Density visualization • Cluster analysis • Risk zones</p>
-            </div>
-            
-            {/* Animated map points */}
-            {/* Tourist clusters */}
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 2, type: "spring" }}
-              className="absolute top-16 left-24 w-8 h-8 bg-crypto-accent/20 rounded-full flex items-center justify-center"
-            >
-              <motion.div 
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="w-3 h-3 bg-crypto-accent rounded-full"
-              />
-            </motion.div>
-            
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 2.2, type: "spring" }}
-              className="absolute top-28 right-28 w-12 h-12 bg-yellow-400/20 rounded-full flex items-center justify-center"
-            >
-              <motion.div 
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
-                className="w-4 h-4 bg-yellow-400 rounded-full"
-              />
-            </motion.div>
-            
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 2.4, type: "spring" }}
-              className="absolute bottom-20 left-32 w-6 h-6 bg-red-400/20 rounded-full flex items-center justify-center"
-            >
-              <motion.div 
-                animate={{ scale: [1, 1.4, 1] }}
-                transition={{ duration: 1.8, repeat: Infinity }}
-                className="w-2 h-2 bg-red-400 rounded-full"
-              />
-            </motion.div>
-            
-            {/* Individual tourists */}
-            <motion.div
-              key="tourist-1"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.6 }}
-              className="absolute w-2 h-2 bg-crypto-accent/70 rounded-full"
-              style={{ top: '24%', left: '36%' }}
-            />
-            <motion.div
-              key="tourist-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.7 }}
-              className="absolute w-2 h-2 bg-crypto-accent/70 rounded-full"
-              style={{ top: '36%', right: '44%' }}
-            />
-            <motion.div
-              key="tourist-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.8 }}
-              className="absolute w-2 h-2 bg-crypto-accent/70 rounded-full"
-              style={{ bottom: '28%', left: '44%' }}
-            />
-            <motion.div
-              key="tourist-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.9 }}
-              className="absolute w-2 h-2 bg-crypto-accent/70 rounded-full"
-              style={{ top: '48%', left: '48%' }}
-            />
-            <motion.div
-              key="tourist-5"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 3.0 }}
-              className="absolute w-2 h-2 bg-crypto-accent/70 rounded-full"
-              style={{ bottom: '36%', right: '36%' }}
-            />
-          </div>
-        </motion.div>
-
-        {/* Live Alert Feed */}
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.7, duration: 0.6 }}
-          className="crypto-card overflow-hidden hover:border-red-500/30  transition-all duration-300"
-        >
-          <div className="p-6 border-b border-crypto-border/30">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <motion.div 
-                  whileHover={{ scale: 1.1 }}
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="p-2 bg-gradient-to-br from-red-500 to-orange-600 rounded-lg "
-                >
-                  <Zap className="h-5 w-5 text-white" />
-                </motion.div>
-                <div>
-                  <h2 className="text-xl font-semibold text-crypto-text-primary">Live Alert Feed</h2>
-                  <p className="text-sm text-crypto-text-secondary">Priority-based incident stream</p>
-                </div>
-              </div>
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 2, type: "spring", stiffness: 500 }}
-                className="crypto-card px-3 py-1 border border-red-500/20 bg-red-500/10"
-              >
-                <div className="flex items-center space-x-2">
-                  <motion.div 
-                    animate={{ scale: [1, 1.3, 1] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                    className="w-2 h-2 bg-red-400 rounded-full"
-                  />
-                  <span className="text-xs text-red-400 font-medium">23 Active</span>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-          <div className="p-6">
-            <div className="space-y-3 max-h-80 overflow-y-auto custom-scrollbar">
-              {liveAlerts.map((alert, index) => (
-                <motion.div 
-                  key={index} 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 2.2 + index * 0.1 }}
-                  whileHover={{ scale: 1.02, x: 4 }}
-                  className="crypto-card p-4 border border-crypto-border/30 hover:border-crypto-accent/30 hover: transition-all duration-200 cursor-pointer group"
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-3">
-                      <motion.div 
-                        animate={{ scale: [1, 1.2, 1] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className={`w-3 h-3 rounded-full ${
-                          alert.priority === 1 ? 'bg-red-400' : 
-                          alert.priority === 2 ? 'bg-orange-400' : 'bg-yellow-400'
+              <div className="space-y-4">
+                {topZones.map((zone, index) => (
+                  <motion.div
+                    key={zone.name}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 2.1 + index * 0.1, duration: 0.4 }}
+                    className="bg-crypto-surface/30 rounded-lg p-4 border border-crypto-border/30 hover:bg-crypto-surface/50 transition-all duration-200"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-medium text-crypto-text-primary">{zone.name}</h3>
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs font-medium ${
+                          zone.riskScore >= 8
+                            ? 'bg-red-500/20 text-red-400'
+                            : zone.riskScore >= 6
+                            ? 'bg-yellow-500/20 text-yellow-400'
+                            : 'bg-green-500/20 text-green-400'
                         }`}
-                      />
-                      <span className="text-xs text-crypto-text-muted">{alert.time}</span>
-                      <span className="text-sm font-medium text-crypto-accent">{alert.id}</span>
+                      >
+                        Risk: {zone.riskScore}
+                      </span>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getSeverityColor(alert.severity)}`}>
-                      {alert.severity}
-                    </span>
-                  </div>
-                  <div className="mb-4">
-                    <p className="text-sm font-medium text-crypto-text-primary group-hover:text-crypto-accent transition-colors duration-200">
-                      {alert.type.replace('_', ' ')}
-                    </p>
-                    <p className="text-xs text-crypto-text-muted mt-1">{alert.location}</p>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium border ${
-                      alert.status === 'ACTIVE' ? 'bg-red-500/20 text-red-400 border-red-500/30' :
-                      alert.status === 'DISPATCHED' ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' :
-                      alert.status === 'ACKNOWLEDGED' ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' :
-                      'bg-crypto-accent/20 text-crypto-accent border-crypto-accent/30'
-                    }`}>
-                      {alert.status}
-                    </span>
-                    <motion.button 
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="text-xs text-crypto-accent hover:text-crypto-accent-dark font-medium px-2 py-1 rounded transition-colors duration-200"
-                    >
-                      View Details
-                    </motion.button>
+                    <div className="grid grid-cols-2 gap-4 text-sm text-crypto-text-secondary">
+                      <div>
+                        Visitors:{' '}
+                        <span className="text-crypto-text-primary font-medium">{zone.visitors.toLocaleString()}</span>
+                      </div>
+                      <div>
+                        Incidents:{' '}
+                        <span className="text-crypto-text-primary font-medium">{zone.incidents}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Incident Type Analysis */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.4, duration: 0.6 }}
+            className="crypto-card p-6"
+          >
+            <div className="flex items-center space-x-3 mb-6">
+              <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
+                <AlertTriangle className="h-5 w-5 text-white" />
+              </motion.div>
+              <h2 className="text-xl font-semibold text-crypto-text-primary">Incident Type Analysis</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {incidentTrends.map((incident, index) => (
+                <motion.div
+                  key={incident.type}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 2.5 + index * 0.1, duration: 0.4 }}
+                  className="bg-crypto-surface/30 rounded-lg p-4 border border-crypto-border/30 text-center hover:bg-crypto-surface/50 transition-all duration-200"
+                >
+                  <h3 className="font-medium mb-2 text-crypto-text-primary">{incident.type}</h3>
+                  <p className="text-2xl font-bold mb-2 text-crypto-text-primary">{incident.count}</p>
+                  <div
+                    className={`text-xs font-medium px-2 py-1 rounded-full inline-flex items-center space-x-1 ${
+                      incident.change.startsWith('+') ? 'text-red-400 bg-red-500/20' : 'text-green-400 bg-green-500/20'
+                    }`}
+                  >
+                    <TrendingUp className={`h-3 w-3 ${incident.change.startsWith('+') ? '' : 'rotate-180'}`} />
+                    <span>{incident.change}</span>
                   </div>
                 </motion.div>
               ))}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* Custom Reports */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.8, duration: 0.6 }}
+            className="crypto-card p-6"
+          >
+            <div className="flex items-center space-x-3 mb-6">
+              <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
+                <FileText className="h-5 w-5 text-white" />
+              </motion.div>
+              <h2 className="text-xl font-semibold text-crypto-text-primary">Custom Reports</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {customReports.map((report, index) => (
+                <motion.button
+                  key={report.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 2.9 + index * 0.1, duration: 0.4 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="bg-crypto-surface/30 rounded-lg p-6 border border-crypto-border/30 hover:border-crypto-accent/50 transition-all duration-200 text-left hover:bg-crypto-surface/50"
+                >
+                  <report.icon className="h-8 w-8 text-crypto-accent mb-4" />
+                  <h3 className="font-medium mb-2 text-crypto-text-primary">{report.title}</h3>
+                  <p className="text-sm text-crypto-text-secondary">{report.description}</p>
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
       </div>
 
       {/* Safety Score Distribution */}

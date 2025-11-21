@@ -695,44 +695,6 @@ export const TouristIDs: React.FC = () => {
         </motion.div>
       )}
 
-      {/* Quick Actions */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        className="crypto-card p-6"
-      >
-        <h2 className="text-xl font-semibold mb-6 text-crypto-text-primary">Quick Tourist Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <motion.button 
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-gradient-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 p-4 rounded-lg transition-all duration-200 text-left"
-          >
-            <QrCode className="h-6 w-6 mb-2 text-white" />
-            <h3 className="font-semibold text-crypto-text-primary">Generate QR Code</h3>
-            <p className="text-sm text-crypto-text-secondary mt-1">Create digital ID for tourist</p>
-          </motion.button>
-          <motion.button 
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-gradient-to-br from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 p-4 rounded-lg transition-all duration-200 text-left"
-          >
-            <CheckCircle className="h-6 w-6 mb-2 text-white" />
-            <h3 className="font-semibold text-crypto-text-primary">Verify Identity</h3>
-            <p className="text-sm text-crypto-text-secondary mt-1">DigiLocker verification process</p>
-          </motion.button>
-          <motion.button 
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-gradient-to-br from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 p-4 rounded-lg transition-all duration-200 text-left"
-          >
-            <Activity className="h-6 w-6 mb-2 text-white" />
-            <h3 className="font-semibold text-crypto-text-primary">Track Location</h3>
-            <p className="text-sm text-crypto-text-secondary mt-1">Real-time location monitoring</p>
-          </motion.button>
-        </div>
-      </motion.div>
     </motion.div>
   );
 };

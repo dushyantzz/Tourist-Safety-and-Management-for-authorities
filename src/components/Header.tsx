@@ -79,19 +79,18 @@
 
 
 import React from 'react';
-import { Menu, Shield, Globe, User, LogOut } from 'lucide-react';
+import { Shield, Globe, User, LogOut } from 'lucide-react';
 import { ActiveSection } from '../App';
 import { motion } from 'framer-motion';
 
 interface HeaderProps {
   activeSection: ActiveSection;
   setActiveSection: (section: ActiveSection) => void;
-  toggleSidebar: () => void;
   onLogout?: () => void;
   touristName?: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection, toggleSidebar, onLogout, touristName }) => {
+export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection, onLogout, touristName }) => {
   const navItems = [
     { id: 'dashboard' as ActiveSection, label: 'Dashboard' },
     { id: 'profile' as ActiveSection, label: 'Profile' },
@@ -102,8 +101,6 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection,
     { id: 'efir' as ActiveSection, label: 'E-FIR' },
     { id: 'analytics' as ActiveSection, label: 'Analytics' },
     { id: 'geofences' as ActiveSection, label: 'Geofences' },
-    { id: 'cases' as ActiveSection, label: 'Cases' },
-    { id: 'settings' as ActiveSection, label: 'Settings' },
   ];
 
   return (
@@ -116,14 +113,6 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection,
       <div className="flex items-center justify-between">
         {/* Left: Logo & Sidebar Toggle */}
         <div className="flex items-center space-x-4">
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={toggleSidebar}
-            className="lg:hidden p-2 rounded-lg hover:bg-crypto-surface/80 transition-all duration-200"
-          >
-            <Menu className="h-5 w-5 text-crypto-text-secondary" />
-          </motion.button>
-
           <div className="flex items-center space-x-3">
             <motion.div
               animate={{ scale: [1, 1.1, 1] }}
@@ -145,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection,
         </div>
 
         {/* Center: Navigation */}
-        <nav className="hidden lg:flex items-center space-x-1 bg-crypto-surface/60 rounded-xl p-1 shadow-inner border border-crypto-border/30">
+        <nav className="hidden lg:flex items-center space-x-2 bg-crypto-surface/60 rounded-2xl p-2 shadow-inner border border-crypto-border/30">
           {navItems.map((item, index) => (
             <motion.button
               key={item.id}
@@ -155,14 +144,14 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection,
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05, duration: 0.4 }}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 relative overflow-hidden
+              className={`px-5 py-2.5 rounded-lg text-base font-semibold transition-all duration-300 relative overflow-hidden
                 ${
                   activeSection === item.id
                     ? 'text-white '
                     : 'text-crypto-text-secondary hover:text-crypto-text-primary hover:bg-crypto-surface/80'
                 }`}
             >
-              <span className="relative z-10">{item.label}</span>
+              <span className="relative z-10 whitespace-nowrap">{item.label}</span>
               {activeSection === item.id && (
                 <motion.div
                   layoutId="activeNav"

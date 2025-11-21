@@ -201,27 +201,6 @@ export const Heatmap: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Historical Risk Trends */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="crypto-card p-6"
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-crypto-text-primary">Risk Trend Analysis</h2>
-          <motion.div whileHover={{ scale: 1.1, rotate: 5 }}>
-            <TrendingUp className="h-5 w-5 text-crypto-accent" />
-          </motion.div>
-        </div>
-        <div className="bg-crypto-surface/30 rounded-lg h-48 flex items-center justify-center">
-          <div className="text-center">
-            <div className="w-full h-32 bg-gradient-to-r from-green-500/20 via-yellow-500/20 to-red-500/20 rounded mb-4"></div>
-            <p className="text-crypto-text-secondary">Historical risk pattern visualization</p>
-            <p className="text-sm text-crypto-text-muted mt-1">Time-based cluster analysis with predictive trends</p>
-          </div>
-        </div>
-      </motion.div>
     </motion.div>
   );
 };
