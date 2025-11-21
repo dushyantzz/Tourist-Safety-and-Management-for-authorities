@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Users, AlertCircle, TrendingUp, MapPin, Clock, Shield, Activity, Target, Gauge, Wifi, Database, Brain, Download, Calendar, BarChart3, AlertTriangle, FileText } from 'lucide-react';
+import { Users, AlertCircle, TrendingUp, Clock, Shield, Target, Download, Calendar, AlertTriangle, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const Dashboard: React.FC = () => {
@@ -26,14 +26,6 @@ export const Dashboard: React.FC = () => {
     { label: 'Incidents Resolved', value: '342', change: '+8.7%', trend: 'up' },
     { label: 'Avg Response Time', value: '4.2m', change: '-12.3%', trend: 'down' },
     { label: 'Safety Score', value: '94.8%', change: '+2.1%', trend: 'up' },
-  ];
-
-  const topZones = [
-    { name: 'Marina Beach', visitors: 2847, incidents: 23, riskScore: 8.5 },
-    { name: 'Gateway of India', visitors: 2156, incidents: 18, riskScore: 7.2 },
-    { name: 'Fort Kochi', visitors: 1923, incidents: 12, riskScore: 6.8 },
-    { name: 'Mysore Palace', visitors: 1654, incidents: 8, riskScore: 4.2 },
-    { name: 'India Gate', visitors: 1432, incidents: 6, riskScore: 3.8 },
   ];
 
   const incidentTrends = [
@@ -235,82 +227,7 @@ export const Dashboard: React.FC = () => {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Trend Analysis */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.8, duration: 0.6 }}
-              className="crypto-card p-6"
-            >
-              <div className="flex items-center space-x-3 mb-6">
-                <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
-                  <BarChart3 className="h-5 w-5 text-white" />
-                </motion.div>
-                <h2 className="text-xl font-semibold text-crypto-text-primary">Trend Analysis</h2>
-              </div>
-              <div className="bg-crypto-surface/30 rounded-xl h-64 flex items-center justify-center border border-crypto-border/30">
-                <div className="text-center">
-                  <motion.div whileHover={{ scale: 1.08, rotate: 5 }}>
-                    <TrendingUp className="h-12 w-12 text-crypto-accent mx-auto mb-4" />
-                  </motion.div>
-                  <p className="text-crypto-text-primary font-medium">Tourist flow • Incident patterns • Response metrics</p>
-                  <p className="text-sm text-crypto-text-secondary mt-2">{selectedPeriod.toUpperCase()} overview • {selectedReport.replace('-', ' ')}</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Top Risk Zones */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2, duration: 0.6 }}
-              className="crypto-card p-6"
-            >
-              <div className="flex items-center space-x-3 mb-6">
-                <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg">
-                  <MapPin className="h-5 w-5 text-white" />
-                </motion.div>
-                <h2 className="text-xl font-semibold text-crypto-text-primary">Top Risk Zones</h2>
-              </div>
-              <div className="space-y-4">
-                {topZones.map((zone, index) => (
-                  <motion.div
-                    key={zone.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.1 + index * 0.1, duration: 0.4 }}
-                    className="bg-crypto-surface/30 rounded-lg p-4 border border-crypto-border/30 hover:bg-crypto-surface/50 transition-all duration-200"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-medium text-crypto-text-primary">{zone.name}</h3>
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          zone.riskScore >= 8
-                            ? 'bg-red-500/20 text-red-400'
-                            : zone.riskScore >= 6
-                            ? 'bg-yellow-500/20 text-yellow-400'
-                            : 'bg-green-500/20 text-green-400'
-                        }`}
-                      >
-                        Risk: {zone.riskScore}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 text-sm text-crypto-text-secondary">
-                      <div>
-                        Visitors:{' '}
-                        <span className="text-crypto-text-primary font-medium">{zone.visitors.toLocaleString()}</span>
-                      </div>
-                      <div>
-                        Incidents:{' '}
-                        <span className="text-crypto-text-primary font-medium">{zone.incidents}</span>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+          
 
           {/* Incident Type Analysis */}
           <motion.div
@@ -382,110 +299,7 @@ export const Dashboard: React.FC = () => {
           </motion.div>
       </div>
 
-      {/* Safety Score Distribution */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.5, duration: 0.6 }}
-          className="crypto-card p-6 hover:border-crypto-accent/30  transition-all duration-300"
-        >
-          <div className="flex items-center space-x-3 mb-8">
-            <motion.div 
-              whileHover={{ scale: 1.1, rotate: 180 }}
-              transition={{ duration: 0.6 }}
-              className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg "
-            >
-              <Gauge className="h-5 w-5 text-white" />
-            </motion.div>
-            <h2 className="text-xl font-semibold text-crypto-text-primary">Safety Score Distribution</h2>
-          </div>
-          <div className="space-y-6">
-            {[
-              { label: 'Excellent (90-100)', value: '68%', width: 68, color: 'from-crypto-accent to-emerald-500' },
-              { label: 'Good (70-89)', value: '24%', width: 24, color: 'from-yellow-500 to-amber-500' },
-              { label: 'Fair (50-69)', value: '6%', width: 6, color: 'from-orange-500 to-red-500' },
-              { label: 'Poor (0-49)', value: '2%', width: 2, color: 'from-red-500 to-red-600' }
-            ].map((item, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 2.8 + index * 0.1 }}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-crypto-text-secondary">{item.label}</span>
-                  <span className="text-sm font-medium text-crypto-text-primary">{item.value}</span>
-                </div>
-                <div className="w-full bg-crypto-border/30 rounded-full h-3 overflow-hidden">
-                  <motion.div 
-                    initial={{ width: 0 }}
-                    animate={{ width: `${item.width}%` }}
-                    transition={{ delay: 3 + index * 0.1, duration: 1, ease: "easeOut" }}
-                    className={`bg-gradient-to-r ${item.color} h-3 rounded-full `}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.7, duration: 0.6 }}
-          className="crypto-card p-6 hover:border-purple-500/30 transition-all duration-300"
-        >
-          <div className="flex items-center space-x-3 mb-8">
-            <motion.div 
-              whileHover={{ scale: 1.1 }}
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg"
-            >
-              <Activity className="h-5 w-5 text-white" />
-            </motion.div>
-            <h2 className="text-xl font-semibold text-crypto-text-primary">System Health & AI Status</h2>
-          </div>
-          <div className="space-y-6">
-            {[
-              { icon: Wifi, label: 'IoT Devices Online', value: '98.7%', color: 'text-crypto-accent', status: 'bg-crypto-accent' },
-              { icon: Brain, label: 'AI Prediction Engine', value: 'Active', color: 'text-blue-400', status: 'bg-blue-400' },
-              { icon: Database, label: 'Blockchain Sync', value: 'Syncing', color: 'text-yellow-400', status: 'bg-yellow-400' },
-              { icon: Activity, label: 'Response Time', value: '4.2m avg', color: 'text-crypto-accent', status: 'bg-crypto-accent' }
-            ].map((item, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 3.2 + index * 0.1 }}
-                whileHover={{ scale: 1.02, x: 4 }}
-                className="flex items-center justify-between p-3 rounded-lg hover:bg-crypto-surface/30 transition-all duration-200 group"
-              >
-                <div className="flex items-center space-x-3">
-                  <motion.div
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <item.icon className={`h-5 w-5 ${item.color} group-hover:scale-110 transition-transform duration-200`} />
-                  </motion.div>
-                  <span className="text-crypto-text-secondary group-hover:text-crypto-text-primary transition-colors duration-200">
-                    {item.label}
-                  </span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <motion.div 
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className={`w-3 h-3 ${item.status} rounded-full`}
-                  />
-                  <span className={`text-sm font-medium ${item.color}`}>{item.value}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+      
       {/* Recent Incidents */}
       <motion.div 
         initial={{ opacity: 0, y: 30 }}

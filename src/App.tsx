@@ -8,7 +8,6 @@ import { EFIR } from './components/EFIR';
 import { Geofences } from './components/Geofences';
 import { IncidentManagement } from './components/IncidentManagement';
 import type { TouristData } from './components/AuthPage';
-import { UserProfile } from './components/UserProfile';
 
 // 🎬 Animations
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,10 +18,8 @@ export type ActiveSection =
   | 'heatmap'
   | 'alerts'
   | 'efir'
-  | 'analytics'
   | 'geofences'
-  | 'incidents'
-  | 'profile';
+  | 'incidents';
 
 function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('dashboard');
@@ -45,19 +42,10 @@ function App() {
         return <Alerts />;
       case 'efir':
         return <EFIR />;
-      case 'analytics':
-        return <Dashboard />;
       case 'geofences':
         return <Geofences />;
       case 'incidents':
         return <IncidentManagement />;
-      case 'profile':
-        return currentTourist ? (
-          <UserProfile 
-            touristData={currentTourist} 
-            onUpdateProfile={setCurrentTourist} 
-          />
-        ) : <Dashboard />;
       default:
         return <Dashboard />;
     }

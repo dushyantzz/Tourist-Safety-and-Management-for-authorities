@@ -93,13 +93,11 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ activeSection, setActiveSection, onLogout, touristName }) => {
   const navItems = [
     { id: 'dashboard' as ActiveSection, label: 'Dashboard' },
-    { id: 'profile' as ActiveSection, label: 'Profile' },
     { id: 'tourist-ids' as ActiveSection, label: 'Tourist IDs' },
     { id: 'heatmap' as ActiveSection, label: 'Heatmap' },
     { id: 'alerts' as ActiveSection, label: 'Alerts' },
     { id: 'incidents' as ActiveSection, label: 'Incidents' },
     { id: 'efir' as ActiveSection, label: 'E-FIR' },
-    { id: 'analytics' as ActiveSection, label: 'Analytics' },
     { id: 'geofences' as ActiveSection, label: 'Geofences' },
   ];
 
