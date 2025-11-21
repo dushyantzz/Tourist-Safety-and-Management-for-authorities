@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
@@ -11,7 +11,7 @@ import { Analytics } from './components/Analytics';
 import { Geofences } from './components/Geofences';
 import { IncidentManagement } from './components/IncidentManagement';
 import { CaseManagement } from './components/CaseManagement';
-import { AuthPage, TouristData } from './components/AuthPage';
+import type { TouristData } from './components/AuthPage';
 import { UserProfile } from './components/UserProfile';
 
 // 🎬 Animations
@@ -33,17 +33,10 @@ export type ActiveSection =
 function App() {
   const [activeSection, setActiveSection] = useState<ActiveSection>('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentTourist, setCurrentTourist] = useState<TouristData | null>(null);
-
-  const handleAuthSuccess = (touristData: TouristData) => {
-    setCurrentTourist(touristData);
-    setIsAuthenticated(true);
-  };
 
   const handleLogout = () => {
     setCurrentTourist(null);
-    setIsAuthenticated(false);
     setActiveSection('dashboard');
   };
 
@@ -80,11 +73,6 @@ function App() {
         return <Dashboard />;
     }
   };
-
-  // Show auth page if not authenticated
-  if (!isAuthenticated) {
-    return <AuthPage onAuthSuccess={handleAuthSuccess} />;
-  }
 
   return (
     <div className="min-h-screen bg-crypto-bg text-crypto-text-primary relative overflow-hidden">
